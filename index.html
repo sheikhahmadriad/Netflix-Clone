@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Netflix</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <div class="logo">NETFLiX</div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">TV Shows</a></li>
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">New & Popular</a></li>
+        <li><a href="#">My List</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <span class="search-icon">&#9906;</span>
+        <input type="text" placeholder="Titles, people, genres" id="searchInput" />
+      </div>
+      <span class="nav-icon">&#128276;</span>
+      <div class="avatar">N</div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="hero-gradient-bottom"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">&#9733; #1 in the World Today</div>
+      <h1 class="hero-title" id="heroTitle">STRANGER THINGS</h1>
+      <p class="hero-desc" id="heroDesc">When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.</p>
+      <div class="hero-meta">
+        <span class="hero-match">97% Match</span>
+        <span class="hero-year">2024</span>
+        <span class="hero-rating">TV-14</span>
+        <span class="hero-seasons">4 Seasons</span>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn-play" onclick="showToast('Playing...')">
+          <span>&#9654;</span> Play
+        </button>
+        <button class="btn-info" onclick="openModal(0)">
+          <span>&#9432;</span> More Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT ROWS -->
+  <main class="content" id="content">
+
+    <section class="row" id="trending-row">
+      <h2 class="row-title"><span class="row-label">Trending Now</span></h2>
+      <div class="row-slider-wrapper">
+        <button class="slider-btn slider-prev" onclick="slide('trending', -1)">&#10094;</button>
+        <div class="card-row" id="trending"></div>
+        <button class="slider-btn slider-next" onclick="slide('trending', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2 class="row-title"><span class="row-label">Top Picks for You</span></h2>
+      <div class="row-slider-wrapper">
+        <button class="slider-btn slider-prev" onclick="slide('top-picks', -1)">&#10094;</button>
+        <div class="card-row" id="top-picks"></div>
+        <button class="slider-btn slider-next" onclick="slide('top-picks', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2 class="row-title"><span class="row-label">Action & Adventure</span></h2>
+      <div class="row-slider-wrapper">
+        <button class="slider-btn slider-prev" onclick="slide('action', -1)">&#10094;</button>
+        <div class="card-row" id="action"></div>
+        <button class="slider-btn slider-next" onclick="slide('action', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2 class="row-title"><span class="row-label">Critically Acclaimed</span></h2>
+      <div class="row-slider-wrapper">
+        <button class="slider-btn slider-prev" onclick="slide('acclaimed', -1)">&#10094;</button>
+        <div class="card-row" id="acclaimed"></div>
+        <button class="slider-btn slider-next" onclick="slide('acclaimed', 1)">&#10095;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">&#10005;</button>
+      <div class="modal-hero" id="modalHero">
+        <div class="modal-hero-overlay"></div>
+        <div class="modal-hero-info">
+          <h2 id="modalTitle">Title</h2>
+          <div class="modal-btns">
+            <button class="btn-play sm" onclick="showToast('Playing...')"><span>&#9654;</span> Play</button>
+            <button class="modal-icon-btn" id="myListBtn" onclick="toggleMyList()">+</button>
+            <button class="modal-icon-btn">&#128077;</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cols">
+          <div class="modal-left">
+            <div class="modal-meta" id="modalMeta"></div>
+            <p id="modalDesc"></p>
+          </div>
+          <div class="modal-right">
+            <p><span class="meta-label">Cast:</span> <span id="modalCast"></span></p>
+            <p><span class="meta-label">Genres:</span> <span id="modalGenre"></span></p>
+          </div>
+        </div>
+        <h3 class="episodes-title">More Like This</h3>
+        <div class="similar-grid" id="similarGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Questions? Call 1-800-NETFLOX</p>
+    <div class="footer-links">
+      <a href="#">FAQ</a>
+      <a href="#">Help Center</a>
+      <a href="#">Account</a>
+      <a href="#">Media Center</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <p class="footer-copy">&copy; 2024 Netflox, Inc.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
